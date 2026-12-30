@@ -111,9 +111,9 @@ See [`docs/openwrt-manual-install.md`](docs/openwrt-manual-install.md).
 
 ## What `-tags=minimal` removes
 
-OpenTelemetry / Prometheus / gRPC, Docker SDK, GitHub update check,
-auth-daemon. Stubs return errors or no-ops; the WireGuard data plane,
-websocket control channel, gvisor netstack, and mTLS are untouched.
+OpenTelemetry / Prometheus / gRPC, Docker SDK, Kubernetes Service discovery,
+GitHub update check, auth-daemon. Stubs return errors or no-ops; the WireGuard
+data plane, websocket control channel, gvisor netstack, and mTLS are untouched.
 
 ## Build
 

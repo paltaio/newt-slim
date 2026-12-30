@@ -1,0 +1,84 @@
+From da09f07ac8f612e37fbde3f487d0fbd9b43be39f Mon Sep 17 00:00:00 2001
+From: Mauricio Allende <mauricio@palta.io>
+Date: Wed, 30 Dec 2026 13:29:47 -0300
+Subject: [PATCH] feat: gate Kubernetes discovery behind minimal tag
+
+---
+ k8s/annotations.go |  2 ++
+ k8s/k8s_test.go    |  2 ++
+ k8s/minimal.go     | 21 +++++++++++++++++++++
+ k8s/monitor.go     |  2 ++
+ k8s/service.go     |  2 ++
+ 5 files changed, 29 insertions(+)
+ create mode 100644 k8s/minimal.go
+
+diff --git a/k8s/annotations.go b/k8s/annotations.go
+index 42afd36..9bee01c 100644
+--- a/k8s/annotations.go
++++ b/k8s/annotations.go
+@@ -1,3 +1,5 @@
++//go:build !minimal
++
+ package k8s
+ 
+ import (
+diff --git a/k8s/k8s_test.go b/k8s/k8s_test.go
+index 63e5827..2a66581 100644
+--- a/k8s/k8s_test.go
++++ b/k8s/k8s_test.go
+@@ -1,3 +1,5 @@
++//go:build !minimal
++
+ package k8s
+ 
+ import (
+diff --git a/k8s/minimal.go b/k8s/minimal.go
+new file mode 100644
+index 0000000..8fa81b0
+--- /dev/null
++++ b/k8s/minimal.go
+@@ -0,0 +1,21 @@
++//go:build minimal
++
++package k8s
++
++import (
++	"errors"
++
++	"github.com/fosrl/newt/docker"
++)
++
++type Callback func(containers []docker.Container)
++
++type Monitor struct{}
++
++func NewMonitor(string, string, bool, Callback) (*Monitor, error) {
++	return nil, errors.New("kubernetes support disabled")
++}
++
++func (*Monitor) Start() error             { return errors.New("kubernetes support disabled") }
++func (*Monitor) Stop()                    {}
++func (*Monitor) List() []docker.Container { return nil }
+diff --git a/k8s/monitor.go b/k8s/monitor.go
+index a0e77b3..480f5f4 100644
+--- a/k8s/monitor.go
++++ b/k8s/monitor.go
+@@ -1,3 +1,5 @@
++//go:build !minimal
++
+ package k8s
+ 
+ import (
+diff --git a/k8s/service.go b/k8s/service.go
+index 7274783..a35d29b 100644
+--- a/k8s/service.go
++++ b/k8s/service.go
+@@ -1,3 +1,5 @@
++//go:build !minimal
++
+ package k8s
+ 
+ import (
+-- 
+2.47.3
+
