@@ -169,7 +169,7 @@ jobs:
           pattern: bin-*
           merge-multiple: true
 
-      - name: Stage binaries per platform
+      - name: Stage binaries and CA bundle
         run: |
           set -euo pipefail
           T="${UPSTREAM_TAG}"
@@ -177,6 +177,7 @@ jobs:
           install -Dm755 "artifacts/newt-${T}-min-linux-arm64.upx"  bin/linux/arm64/newt
           install -Dm755 "artifacts/newt-${T}-min-linux-armv7.upx"  bin/linux/arm/v7/newt
           install -Dm755 "artifacts/newt-${T}-min-linux-armv6.upx"  bin/linux/arm/v6/newt
+          install -Dm644 /etc/ssl/certs/ca-certificates.crt         bin/ca-certificates.crt
 
       - uses: docker/setup-qemu-action@v4
       - uses: docker/setup-buildx-action@v4
